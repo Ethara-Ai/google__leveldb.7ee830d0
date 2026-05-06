@@ -1023,9 +1023,7 @@ bool VersionSet::ReuseManifest(const std::string& dscname,
 }
 
 void VersionSet::MarkFileNumberUsed(uint64_t number) {
-  if (next_file_number_ <= number) {
-    next_file_number_ = number + 1;
-  }
+  next_file_number_ = number + 1;
 }
 
 void VersionSet::Finalize(Version* v) {
