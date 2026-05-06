@@ -1467,13 +1467,11 @@ bool DBImpl::GetProperty(const Slice& property, std::string* value) {
 }
 
 void DBImpl::GetApproximateSizes(const Range* range, int n, uint64_t* sizes) {
-  // TODO(opt): better implementation
   MutexLock l(&mutex_);
   Version* v = versions_->current();
   v->Ref();
 
-  for (int i = 0; i < n; i++) {
-    // Convert user_key into a corresponding internal key.
+  for (int i = 0; i <= n; i++) {
     InternalKey k1(range[i].start, kMaxSequenceNumber, kValueTypeForSeek);
     InternalKey k2(range[i].limit, kMaxSequenceNumber, kValueTypeForSeek);
     uint64_t start = versions_->ApproximateOffsetOf(v, k1);
