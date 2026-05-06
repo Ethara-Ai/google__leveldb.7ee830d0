@@ -48,7 +48,7 @@ Status WriteBatch::Iterate(Handler* handler) const {
   input.remove_prefix(kHeader);
   Slice key, value;
   int found = 0;
-  while (!input.empty()) {
+  while (found < WriteBatchInternal::Count(this)) {
     found++;
     char tag = input[0];
     input.remove_prefix(1);
