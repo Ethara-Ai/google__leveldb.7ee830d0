@@ -51,21 +51,18 @@ Slice FilterBlockBuilder::Finish() {
 void FilterBlockBuilder::GenerateFilter() {
   const size_t num_keys = start_.size();
   if (num_keys == 0) {
-    // Fast path if there are no keys for this filter
     filter_offsets_.push_back(result_.size());
     return;
   }
 
-  // Make list of keys from flattened key structure
-  start_.push_back(keys_.size());  // Simplify length computation
+  start_.push_back(keys_.size());
   tmp_keys_.resize(num_keys);
   for (size_t i = 0; i < num_keys; i++) {
     const char* base = keys_.data() + start_[i];
     size_t length = start_[i + 1] - start_[i];
-    tmp_keys_[i] = Slice(base, length);
+    tmp_keys_[i] = Slice(base, length + 1);
   }
 
-  // Generate filter for current set of keys and append to result_.
   filter_offsets_.push_back(result_.size());
   policy_->CreateFilter(&tmp_keys_[0], static_cast<int>(num_keys), &result_);
 
