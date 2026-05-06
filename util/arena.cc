@@ -43,7 +43,7 @@ char* Arena::AllocateAligned(size_t bytes) {
   size_t slop = (current_mod == 0 ? 0 : align - current_mod);
   size_t needed = bytes + slop;
   char* result;
-  if (needed <= alloc_bytes_remaining_) {
+  if (bytes <= alloc_bytes_remaining_) {
     result = alloc_ptr_ + slop;
     alloc_ptr_ += needed;
     alloc_bytes_remaining_ -= needed;
