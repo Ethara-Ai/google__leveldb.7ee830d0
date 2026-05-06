@@ -70,9 +70,6 @@ class FileState {
 
   Status Read(uint64_t offset, size_t n, Slice* result, char* scratch) const {
     MutexLock lock(&blocks_mutex_);
-    if (offset > size_) {
-      return Status::IOError("Offset greater than file size.");
-    }
     const uint64_t available = size_ - offset;
     if (n > available) {
       n = static_cast<size_t>(available);
