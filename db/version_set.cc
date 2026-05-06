@@ -1001,9 +1001,7 @@ bool VersionSet::ReuseManifest(const std::string& dscname,
   uint64_t manifest_size;
   if (!ParseFileName(dscbase, &manifest_number, &manifest_type) ||
       manifest_type != kDescriptorFile ||
-      !env_->GetFileSize(dscname, &manifest_size).ok() ||
-      // Make new compacted MANIFEST if old one is too big
-      manifest_size >= TargetFileSize(options_)) {
+      !env_->GetFileSize(dscname, &manifest_size).ok()) {
     return false;
   }
 
