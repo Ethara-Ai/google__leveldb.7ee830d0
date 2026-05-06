@@ -119,7 +119,7 @@ class MergingIterator : public Iterator {
 
   Status status() const override {
     Status status;
-    for (int i = 0; i < n_; i++) {
+    for (int i = 0; i <= n_; i++) {
       status = children_[i].status();
       if (!status.ok()) {
         break;
